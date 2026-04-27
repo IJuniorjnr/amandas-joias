@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amanda's Joias — Semijoias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    oklch(97% 0.012 60);
+      --cream-md: oklch(94% 0.018 55);
+      --blush:    oklch(88% 0.045 10);
+      --rose:     oklch(72% 0.09  10);
+      --mauve:    oklch(58% 0.08  350);
+      --dark:     oklch(22% 0.015 350);
+      --mid:      oklch(55% 0.02  350);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: oklch(97% 0.012 60 / 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid oklch(85% 0.03 10 / 0.4);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--rose); font-style: italic; }
+
+    .nav-links {
+      display: flex; gap: 2.4rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; color: var(--mid);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+
+    .nav-actions { display: flex; gap: 1.2rem; align-items: center; }
+    .nav-icon {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.2s, border-color 0.2s;
+      background: transparent;
+    }
+    .nav-icon:hover { background: var(--blush); border-color: var(--rose); }
+    .nav-icon svg { width: 16px; height: 16px; stroke: var(--mauve); fill: none; stroke-width: 1.5; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 4rem;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 1.6rem;
+      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--dark);
+      opacity: 0; animation: fadeUp 0.9s 0.35s forwards;
+    }
+    .hero-title em { color: var(--rose); font-style: italic; }
+
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: 0.95rem; line-height: 1.8;
+      color: var(--mid); max-width: 38ch;
+      opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+    }
+
+    .hero-ctas {
+      margin-top: 3rem; display: flex; gap: 1.2rem; align-items: center;
+      opacity: 0; animation: fadeUp 0.9s 0.65s forwards;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 2.2rem;
+      background: var(--rose);
+      color: white;
+      border: none; border-radius: 2px;
+      font-family: var(--sans); font-size: 0.78rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.25s, transform 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--mauve); transform: translateY(-1px); }
+
+    .btn-ghost {
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--mauve); text-decoration: none;
+      border-bottom: 1px solid var(--blush);
+      padding-bottom: 2px; transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-ghost:hover { color: var(--rose); border-color: var(--rose); }
+
+    .hero-badge {
+      margin-top: 4rem;
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid var(--blush);
+      border-radius: 40px;
+      font-size: 0.76rem; color: var(--mid); letter-spacing: 0.06em;
+      width: fit-content;
+      opacity: 0; animation: fadeUp 0.9s 0.8s forwards;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--rose);
+      animation: pulse 2s infinite;
+    }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+      background: var(--blush);
+      opacity: 0; animation: fadeIn 1.2s 0.3s forwards;
+    }
+
+    .hero-model-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end;
+      background: linear-gradient(
+        160deg,
+        oklch(90% 0.04 5) 0%,
+        oklch(85% 0.06 355) 60%,
+        oklch(78% 0.07 5) 100%
+      );
+    }
+
+    .hero-model-placeholder::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        oklch(82% 0.04 5 / 0.25) 10px,
+        oklch(82% 0.04 5 / 0.25) 11px
+      );
+    }
+
+    .hero-model-label {
+      position: relative; z-index: 1;
+      margin-bottom: 3rem;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+    }
+
+    .hero-model-frame {
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 2px dashed oklch(65% 0.07 5 / 0.6);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hero-model-frame svg {
+      width: 36px; height: 36px;
+      stroke: oklch(60% 0.07 5 / 0.7); fill: none; stroke-width: 1.2;
+    }
+
+    .hero-model-label span {
+      font-size: 0.65rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: oklch(52% 0.06 5 / 0.8);
+      font-family: var(--sans);
+    }
+
+    .hero-model-tag {
+      position: absolute; top: 2.5rem; left: 2.5rem; z-index: 2;
+      background: white;
+      border-radius: 2px;
+      padding: 0.8rem 1.1rem;
+      box-shadow: 0 4px 20px oklch(60% 0.07 10 / 0.15);
+    }
+
+    .hero-model-tag-eyebrow {
+      font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 0.3rem; font-family: var(--sans);
+    }
+
+    .hero-model-tag-name {
+      font-family: var(--serif); font-size: 1rem; font-weight: 400;
+      color: var(--dark);
+    }
+
+    .hero-model-jewelry-tags {
+      position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
+      z-index: 2; display: flex; flex-direction: column; gap: 0.7rem;
+    }
+
+    .jewelry-tag {
+      background: white;
+      border-radius: 2px;
+      padding: 0.55rem 0.9rem;
+      box-shadow: 0 4px 16px oklch(60% 0.07 10 / 0.12);
+      display: flex; align-items: center; gap: 0.6rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+
+    .jewelry-tag:hover {
+      transform: translateX(-4px);
+      box-shadow: 0 6px 24px oklch(60% 0.07 10 / 0.2);
+    }
+
+    .jewelry-tag-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--rose); flex-shrink: 0;
+    }
+
+    .jewelry-tag-text {
+      font-size: 0.68rem; color: var(--dark); font-family: var(--sans);
+      letter-spacing: 0.04em; white-space: nowrap;
+    }
+
+    .jewelry-tag-price {
+      font-size: 0.65rem; color: var(--rose); font-family: var(--serif);
+      font-weight: 500; margin-left: 0.3rem;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--rose);
+      padding: 0.9rem 0;
+    }
+    .marquee-track {
+      display: flex; gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 18s linear infinite;
+    }
+    .marquee-item {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: white; opacity: 0.9;
+      display: flex; align-items: center; gap: 3rem;
+      flex-shrink: 0;
+    }
+    .marquee-item::after {
+      content: '✦';
+      font-size: 0.5rem; opacity: 0.6;
+    }
+
+    /* ── CATEGORIES ── */
+    .section { padding: 6rem 4rem; }
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 3.5rem;
+    }
+    .section-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300; line-height: 1.1;
+    }
+    .section-title em { color: var(--rose); font-style: italic; }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+
+    .cat-card {
+      aspect-ratio: 3/4;
+      background: var(--cream-md);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(.25,.8,.25,1);
+    }
+    .cat-card:hover { transform: translateY(-6px); }
+    .cat-card:hover .cat-overlay { opacity: 1; }
+    .cat-card:hover .cat-img-fill { transform: scale(1.04); }
+
+    .cat-img-fill {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.6rem;
+      transition: transform 0.5s cubic-bezier(.25,.8,.25,1);
+    }
+    .cat-stripe {
+      background: repeating-linear-gradient(
+        135deg,
+        transparent,
+        transparent 8px,
+        oklch(80% 0.04 10 / 0.35) 8px,
+        oklch(80% 0.04 10 / 0.35) 9px
+      );
+      position: absolute; inset: 0;
+    }
+
+    .cat-icon { font-size: 2.2rem; position: relative; z-index: 1; }
+    .cat-label-bg {
+      position: relative; z-index: 1;
+      font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--mid); text-align: center;
+    }
+
+    .cat-card:nth-child(1) { background: oklch(90% 0.045 12); }
+    .cat-card:nth-child(2) { background: oklch(92% 0.03 5); }
+    .cat-card:nth-child(3) { background: oklch(88% 0.055 355); margin-top: 2rem; }
+    .cat-card:nth-child(4) { background: oklch(93% 0.025 20); margin-top: 2rem; }
+
+    .cat-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background: oklch(65% 0.1 5 / 0.7);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.5rem;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .cat-overlay-name {
+      font-family: var(--serif); font-size: 1.6rem;
+      color: white; font-weight: 300; letter-spacing: 0.04em;
+    }
+    .cat-overlay-link {
+      font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: oklch(95% 0.02 10); border-bottom: 1px solid oklch(95% 0.02 10 / 0.5);
+      padding-bottom: 2px;
+    }
+
+    /* ── PRODUCTS ── */
+    .products-section { padding: 4rem 4rem 6rem; background: white; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      cursor: pointer;
+      group: true;
+    }
+
+    .product-img {
+      aspect-ratio: 3/4;
+      background: var(--cream-md);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 1.1rem;
+    }
+    .product-img::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        60deg,
+        transparent,
+        transparent 10px,
+        oklch(84% 0.04 10 / 0.3) 10px,
+        oklch(84% 0.04 10 / 0.3) 11px
+      );
+    }
+    .product-img-label {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .product-img-label span {
+      font-size: 0.62rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--mid);
+    }
+    .product-img-label .prod-icon { font-size: 2rem; }
+
+    .product-action {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--dark);
+      color: white;
+      padding: 0.85rem;
+      text-align: center;
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(.25,.8,.25,1);
+      z-index: 2;
+    }
+    .product-card:hover .product-action { transform: translateY(0); }
+    .product-card:hover .product-img { box-shadow: 0 20px 50px oklch(60% 0.07 10 / 0.2); }
+
+    .product-badge {
+      position: absolute; top: 1rem; right: 1rem; z-index: 3;
+      background: var(--rose); color: white;
+      font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.3rem 0.7rem; border-radius: 20px;
+    }
+
+    .product-name {
+      font-family: var(--serif); font-size: 1.15rem;
+      font-weight: 400; letter-spacing: 0.01em;
+      margin-bottom: 0.3rem;
+    }
+    .product-meta {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .product-mat {
+      font-size: 0.72rem; color: var(--mid); letter-spacing: 0.08em;
+    }
+    .product-price {
+      font-family: var(--serif); font-size: 1.1rem;
+      color: var(--rose); font-weight: 500;
+    }
+    .product-price-old {
+      font-size: 0.78rem; color: var(--mid);
+      text-decoration: line-through; margin-right: 0.4rem;
+    }
+
+    .products-col-span {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; justify-content: center;
+      padding-top: 1rem;
+    }
+
+    /* ── BANNER ── */
+    .banner {
+      background: var(--blush);
+      padding: 6rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .banner-visual {
+      aspect-ratio: 4/3;
+      background: var(--rose);
+      border-radius: 2px;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .banner-visual::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent, transparent 10px,
+        oklch(80% 0.06 5 / 0.3) 10px,
+        oklch(80% 0.06 5 / 0.3) 11px
+      );
+    }
+    .banner-visual span {
+      font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: white; z-index: 1;
+    }
+
+    .banner-content {}
+    .banner-tag {
+      display: inline-block;
+      background: var(--rose); color: white;
+      font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 0.35rem 0.9rem; border-radius: 20px;
+      margin-bottom: 1.4rem;
+    }
+    .banner-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300; line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .banner-title em { color: var(--mauve); font-style: italic; }
+    .banner-desc {
+      font-size: 0.9rem; line-height: 1.8; color: var(--mid);
+      max-width: 42ch; margin-bottom: 2.5rem;
+    }
+
+    /* ── DIFERENCIAIS ── */
+    .features { padding: 5rem 4rem; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .feature-item {
+      text-align: center; padding: 2.5rem 1.5rem;
+      border: 1px solid var(--blush);
+      border-radius: 2px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .feature-item:hover {
+      border-color: var(--rose);
+      box-shadow: 0 8px 30px oklch(70% 0.08 10 / 0.12);
+    }
+    .feature-icon {
+      font-size: 1.8rem; margin-bottom: 1rem;
+      display: block;
+    }
+    .feature-title {
+      font-family: var(--serif); font-size: 1.1rem;
+      font-weight: 400; margin-bottom: 0.6rem;
+    }
+    .feature-desc {
+      font-size: 0.8rem; line-height: 1.7; color: var(--mid);
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--dark);
+      padding: 5rem 4rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .newsletter::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 120%, oklch(55% 0.09 350 / 0.3), transparent);
+      pointer-events: none;
+    }
+    .newsletter-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: white; font-weight: 300;
+      margin-bottom: 0.8rem; position: relative; z-index: 1;
+    }
+    .newsletter-title em { color: var(--blush); font-style: italic; }
+    .newsletter-sub {
+      font-size: 0.9rem; color: oklch(70% 0.015 10);
+      margin-bottom: 2.5rem; position: relative; z-index: 1;
+    }
+    .newsletter-form {
+      display: flex; gap: 0; max-width: 460px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .newsletter-form input {
+      flex: 1; padding: 0.9rem 1.4rem;
+      background: oklch(30% 0.01 350);
+      border: 1px solid oklch(40% 0.015 350);
+      border-right: none;
+      color: white; font-family: var(--sans); font-size: 0.85rem;
+      outline: none;
+    }
+    .newsletter-form input::placeholder { color: oklch(55% 0.01 350); }
+    .newsletter-form button {
+      padding: 0.9rem 1.8rem;
+      background: var(--rose); color: white;
+      border: none; cursor: pointer;
+      font-family: var(--sans); font-size: 0.72rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      transition: background 0.25s;
+    }
+    .newsletter-form button:hover { background: var(--mauve); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 4rem 4rem 2rem;
+      border-top: 1px solid var(--blush);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-brand-name {
+      font-family: var(--serif); font-size: 1.5rem;
+      font-weight: 400; margin-bottom: 1rem;
+    }
+    .footer-brand-name span { color: var(--rose); font-style: italic; }
+    .footer-desc {
+      font-size: 0.82rem; line-height: 1.7; color: var(--mid);
+      max-width: 34ch;
+    }
+    .footer-col-title {
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 1.2rem; font-weight: 500;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.7rem; }
+    .footer-links a {
+      font-size: 0.84rem; color: var(--mid); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--rose); }
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--blush);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 0.76rem; color: var(--mid); }
+    .footer-socials { display: flex; gap: 0.8rem; }
+    .footer-social {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .footer-social:hover { border-color: var(--rose); background: var(--blush); }
+    .footer-social svg { width: 14px; height: 14px; stroke: var(--mid); fill: none; stroke-width: 1.5; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%  { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 5rem 1.5rem 3rem; }
+      .section { padding: 4rem 1.5rem; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .banner { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      footer { grid-template-columns: 1fr 1fr; }
+      .newsletter { padding: 4rem 1.5rem; }
+      .products-section { padding: 4rem 1.5rem; }
+      .features { padding: 4rem 1.5rem; }
+      .banner { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Amanda's <span>Joias</span></a>
+    <ul class="nav-links">
+      <li><a href="#">Colares</a></li>
+      <li><a href="#">Brincos</a></li>
+      <li><a href="#">Anéis</a></li>
+      <li><a href="#">Pulseiras</a></li>
+      <li><a href="#">Sobre</a></li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Nova Coleção 2026</p>
+      <h1 class="hero-title">
+        Brilhe com<br><em>elegância</em><br>todos os dias
+      </h1>
+      <p class="hero-sub">
+        Semijoias cuidadosamente selecionadas para realçar sua beleza única. Peças que contam histórias e eternizam momentos.
+      </p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary">Ver Coleção</a>
+        <a href="#" class="btn-ghost">Sobre a Marca</a>
+      </div>
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Frete grátis para todo o Brasil acima de R$150
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-model-placeholder">
+
+        <!-- Tag da coleção -->
+        <div class="hero-model-tag">
+          <p class="hero-model-tag-eyebrow">Coleção 2026</p>
+          <p class="hero-model-tag-name">Nova Coleção Rosé</p>
+        </div>
+
+        <!-- Tags de produto flutuantes -->
+        <div class="hero-model-jewelry-tags">
+          <a href="#" class="jewelry-tag">
+            <span class="jewelry-tag-dot"></span>
+            <span class="jewelry-tag-text">Colar Lunar <span class="jewelry-tag-price">R$ 189</span></span>
+          </a>
+          <a href="#" class="jewelry-tag">
+            <span class="jewelry-tag-dot"></span>
+            <span class="jewelry-tag-text">Brinco Aurora <span class="jewelry-tag-price">R$ 76</span></span>
+          </a>
+          <a href="#" class="jewelry-tag">
+            <span class="jewelry-tag-dot"></span>
+            <span class="jewelry-tag-text">Anel Jardim <span class="jewelry-tag-price">R$ 145</span></span>
+          </a>
+        </div>
+
+        <!-- Placeholder central da modelo -->
+        <div class="hero-model-label">
+          <div class="hero-model-frame">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <span>foto da modelo com as joias</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">Semijoias banhadas a ouro</div>
+      <div class="marquee-item">Garantia de qualidade</div>
+      <div class="marquee-item">Frete grátis acima de R$150</div>
+      <div class="marquee-item">Parcele em até 12x</div>
+      <div class="marquee-item">Semijoias hipoalergênicas</div>
+      <div class="marquee-item">Peças exclusivas</div>
+      <div class="marquee-item">Semijoias banhadas a ouro</div>
+      <div class="marquee-item">Garantia de qualidade</div>
+      <div class="marquee-item">Frete grátis acima de R$150</div>
+      <div class="marquee-item">Parcele em até 12x</div>
+      <div class="marquee-item">Semijoias hipoalergênicas</div>
+      <div class="marquee-item">Peças exclusivas</div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-eyebrow">Explore por categoria</p>
+        <h2 class="section-title">Nossas <em>Coleções</em></h2>
+      </div>
+      <a href="#" class="btn-ghost">Ver tudo</a>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card reveal reveal-delay-1">
+        <div class="cat-img-fill">
+          <div class="cat-stripe"></div>
+          <span class="cat-icon">📿</span>
+          <span class="cat-label-bg">foto do produto</span>
+        </div>
+        <div class="cat-overlay">
+          <span class="cat-overlay-name">Colares</span>
+          <span class="cat-overlay-link">Ver coleção →</span>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-2">
+        <div class="cat-img-fill">
+          <div class="cat-stripe"></div>
+          <span class="cat-icon">💎</span>
+          <span class="cat-label-bg">foto do produto</span>
+        </div>
+        <div class="cat-overlay">
+          <span class="cat-overlay-name">Brincos</span>
+          <span class="cat-overlay-link">Ver coleção →</span>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-3">
+        <div class="cat-img-fill">
+          <div class="cat-stripe"></div>
+          <span class="cat-icon">💍</span>
+          <span class="cat-label-bg">foto do produto</span>
+        </div>
+        <div class="cat-overlay">
+          <span class="cat-overlay-name">Anéis</span>
+          <span class="cat-overlay-link">Ver coleção →</span>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-4">
+        <div class="cat-img-fill">
+          <div class="cat-stripe"></div>
+          <span class="cat-icon">⌚</span>
+          <span class="cat-label-bg">foto do produto</span>
+        </div>
+        <div class="cat-overlay">
+          <span class="cat-overlay-name">Pulseiras</span>
+          <span class="cat-overlay-link">Ver coleção →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-eyebrow">Mais vendidos</p>
+        <h2 class="section-title">Em <em>Destaque</em></h2>
+      </div>
+      <a href="#" class="btn-ghost">Ver todos</a>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-img">
+          <span class="product-badge">Novo</span>
+          <div class="product-img-label">
+            <span class="prod-icon">📿</span>
+            <span>foto produto</span>
+          </div>
+          <div class="product-action">Adicionar ao carrinho</div>
+        </div>
+        <p class="product-name">Colar Lunar Rosé</p>
+        <div class="product-meta">
+          <span class="product-mat">Semijoia banhada a ouro</span>
+          <span class="product-price">R$ 189</span>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-img">
+          <span class="product-badge">−20%</span>
+          <div class="product-img-label">
+            <span class="prod-icon">💎</span>
+            <span>foto produto</span>
+          </div>
+          <div class="product-action">Adicionar ao carrinho</div>
+        </div>
+        <p class="product-name">Brinco Aurora</p>
+        <div class="product-meta">
+          <span class="product-mat">Semijoia banhada a prata</span>
+          <div>
+            <span class="product-price-old">R$ 95</span>
+            <span class="product-price">R$ 76</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-img">
+          <div class="product-img-label">
+            <span class="prod-icon">💍</span>
+            <span>foto produto</span>
+          </div>
+          <div class="product-action">Adicionar ao carrinho</div>
+        </div>
+        <p class="product-name">Anel Jardim de Pedras</p>
+        <div class="product-meta">
+          <span class="product-mat">Semijoia com zircônia</span>
+          <span class="product-price">R$ 145</span>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-img">
+          <span class="product-badge">Exclusivo</span>
+          <div class="product-img-label">
+            <span class="prod-icon">⌚</span>
+            <span>foto produto</span>
+          </div>
+          <div class="product-action">Adicionar ao carrinho</div>
+        </div>
+        <p class="product-name">Pulseira Infinita</p>
+        <div class="product-meta">
+          <span class="product-mat">Semijoia banhada a ouro</span>
+          <span class="product-price">R$ 210</span>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-img">
+          <div class="product-img-label">
+            <span class="prod-icon">📿</span>
+            <span>foto produto</span>
+          </div>
+          <div class="product-action">Adicionar ao carrinho</div>
+        </div>
+        <p class="product-name">Choker Veludo Rosa</p>
+        <div class="product-meta">
+          <span class="product-mat">Semijoia folheada a ouro</span>
+          <span class="product-price">R$ 89</span>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-img">
+          <span class="product-badge">−15%</span>
+          <div class="product-img-label">
+            <span class="prod-icon">💎</span>
+            <span>foto produto</span>
+          </div>
+          <div class="product-action">Adicionar ao carrinho</div>
+        </div>
+        <p class="product-name">Brinco Pétalas Douradas</p>
+        <div class="product-meta">
+          <span class="product-mat">Semijoia folheada</span>
+          <div>
+            <span class="product-price-old">R$ 120</span>
+            <span class="product-price">R$ 102</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="products-col-span reveal">
+        <a href="#" class="btn-primary" style="padding: 1rem 3rem;">Ver toda a coleção</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="banner-visual reveal">
+      <span>imagem da coleção em destaque</span>
+    </div>
+    <div class="banner-content reveal reveal-delay-2">
+      <span class="banner-tag">Coleção Especial</span>
+      <h2 class="banner-title">Presente perfeito<br>para <em>quem você ama</em></h2>
+      <p class="banner-desc">
+        Cada peça é cuidadosamente embalada e pronta para presentear. Escolha com amor, entregue com estilo.
+      </p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="#" class="btn-primary">Montar kit presente</a>
+        <a href="#" class="btn-ghost" style="display:flex;align-items:center;">Saiba mais</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="section-header reveal" style="margin-bottom:3rem;">
+      <div>
+        <p class="section-eyebrow">Por que nos escolher</p>
+        <h2 class="section-title">Nossos <em>Diferenciais</em></h2>
+      </div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item reveal reveal-delay-1">
+        <span class="feature-icon">✦</span>
+        <h3 class="feature-title">Qualidade Garantida</h3>
+        <p class="feature-desc">Todas as peças passam por rigoroso controle de qualidade antes de chegar até você.</p>
+      </div>
+      <div class="feature-item reveal reveal-delay-2">
+        <span class="feature-icon">◈</span>
+        <h3 class="feature-title">Frete Grátis</h3>
+        <p class="feature-desc">Compras acima de R$150 com entrega gratuita para todo o Brasil.</p>
+      </div>
+      <div class="feature-item reveal reveal-delay-3">
+        <span class="feature-icon">◉</span>
+        <h3 class="feature-title">Parcele Sem Juros</h3>
+        <p class="feature-desc">Divida suas compras em até 12x sem juros nos principais cartões.</p>
+      </div>
+      <div class="feature-item reveal reveal-delay-4">
+        <span class="feature-icon">◇</span>
+        <h3 class="feature-title">Troca Fácil</h3>
+        <p class="feature-desc">Não gostou? Troque em até 30 dias sem complicação e sem custo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <h2 class="newsletter-title reveal">Fique por <em>dentro</em></h2>
+    <p class="newsletter-sub reveal">Receba lançamentos, promoções exclusivas e dicas de estilo direto no seu e-mail.</p>
+    <form class="newsletter-form reveal" onsubmit="return false;">
+      <input type="email" placeholder="Seu melhor e-mail" />
+      <button type="submit">Inscrever</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <p class="footer-brand-name">Amanda's <span>Joias</span></p>
+      <p class="footer-desc">Semijoias para realçar sua beleza única. Com amor e cuidado em cada detalhe.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Loja</p>
+      <ul class="footer-links">
+        <li><a href="#">Colares</a></li>
+        <li><a href="#">Brincos</a></li>
+        <li><a href="#">Anéis</a></li>
+        <li><a href="#">Pulseiras</a></li>
+        <li><a href="#">Promoções</a></li>
+        <li><a href="#">Lançamentos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Informações</p>
+      <ul class="footer-links">
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Trocas e devoluções</a></li>
+        <li><a href="#">Política de privacidade</a></li>
+        <li><a href="#">Frete e entrega</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Contato</p>
+      <ul class="footer-links">
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#"><span class="__cf_email__" data-cfemail="93f0fcfde7f2e7fcd3f2fef2fdf7f2e0bdf0fcfe">[email&#160;protected]</span></a></li>
+        <li><a href="#">Seg–Sex, 9h–18h</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Amanda's Joias. Todos os direitos reservados.</p>
+      <div class="footer-socials">
+        <div class="footer-social">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <div class="footer-social">
+          <svg viewBox="0 0 24 24"><path d="M21 2H3v16l4-4h14V2zM10 8h4M10 12h2"/></svg>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    // Tweaks panel
+    window.addEventListener('message', e => {
+      if (e.data?.type === '__activate_edit_mode') showTweaks(true);
+      if (e.data?.type === '__deactivate_edit_mode') showTweaks(false);
+    });
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "roseColor": "#c0627a",
+      "fontStyle": "serif",
+      "heroCopy": "Brilhe com elegância todos os dias"
+    }/*EDITMODE-END*/;
+
+    let tweaks = { ...TWEAK_DEFAULTS };
+
+    function applyTweaks() {
+      document.documentElement.style.setProperty('--rose', tweaks.roseColor);
+    }
+
+    function showTweaks(show) {
+      let panel = document.getElementById('tweaks-panel');
+      if (!panel) {
+        panel = document.createElement('div');
+        panel.id = 'tweaks-panel';
+        panel.style.cssText = `
+          position:fixed;bottom:2rem;right:2rem;z-index:9999;
+          background:white;border:1px solid #f0d0d8;border-radius:4px;
+          padding:1.5rem;width:260px;
+          box-shadow:0 12px 40px oklch(60% 0.08 10 / 0.18);
+          font-family:'DM Sans',sans-serif;font-size:0.82rem;
+        `;
+        panel.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;">
+            <span style="font-weight:500;letter-spacing:0.06em;font-size:0.78rem;text-transform:uppercase;color:#7a4455;">Tweaks</span>
+            <button id="tweaks-close" style="background:none;border:none;cursor:pointer;font-size:1rem;color:#aaa;">✕</button>
+          </div>
+          <label style="display:block;margin-bottom:1rem;">
+            <span style="display:block;margin-bottom:0.4rem;color:#888;letter-spacing:0.1em;font-size:0.7rem;text-transform:uppercase;">Cor principal</span>
+            <input type="color" id="tw-rose" value="${tweaks.roseColor}" style="width:100%;height:36px;border:1px solid #f0d0d8;border-radius:2px;cursor:pointer;" />
+          </label>
+          <label style="display:block;margin-bottom:0.6rem;">
+            <span style="display:block;margin-bottom:0.4rem;color:#888;letter-spacing:0.1em;font-size:0.7rem;text-transform:uppercase;">Fundo hero</span>
+            <select id="tw-bg" style="width:100%;padding:0.5rem;border:1px solid #f0d0d8;border-radius:2px;font-size:0.82rem;">
+              <option value="cream" ${tweaks.bgStyle==='cream'?'selected':''}>Creme (padrão)</option>
+              <option value="white" ${tweaks.bgStyle==='white'?'selected':''}>Branco puro</option>
+              <option value="blush" ${tweaks.bgStyle==='blush'?'selected':''}>Blush rosado</option>
+            </select>
+          </label>
+        `;
+        document.body.appendChild(panel);
+        document.getElementById('tweaks-close').addEventListener('click', () => {
+          showTweaks(false);
+          window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+        });
+        document.getElementById('tw-rose').addEventListener('input', e => {
+          tweaks.roseColor = e.target.value;
+          applyTweaks();
+          window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { roseColor: tweaks.roseColor } }, '*');
+        });
+        document.getElementById('tw-bg').addEventListener('change', e => {
+          const v = e.target.value;
+          const map = { cream: 'oklch(97% 0.012 60)', white: '#ffffff', blush: 'oklch(90% 0.04 10)' };
+          document.documentElement.style.setProperty('--cream', map[v]);
+          tweaks.bgStyle = v;
+        });
+      }
+      panel.style.display = show ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
